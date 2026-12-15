@@ -31,6 +31,18 @@
         "&body=" + encodeURIComponent(body);
     });
   }
+
+  document.querySelectorAll("form.waitlist").forEach(function (f) {
+    f.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var data = new FormData(f);
+      var body = ["Name: " + (data.get("name") || ""), "Email: " + (data.get("email") || ""), "",
+        "Please add me to the list for: " + f.getAttribute("data-subject")].join("\n");
+      window.location.href = "mailto:anthony.castro@axiomzetainnovations.com" +
+        "?subject=" + encodeURIComponent(f.getAttribute("data-subject")) +
+        "&body=" + encodeURIComponent(body);
+    });
+  });
   var canvas = document.getElementById("flow");
   if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var ctx = canvas.getContext("2d");
