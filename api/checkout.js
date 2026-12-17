@@ -36,7 +36,7 @@ export default async function handler(req, res) {
   if (!r.ok || !session.url) {
     const e = session.error || {};
     console.error("stripe checkout failed", r.status, e.type, e.code, e.message);
-    return res.status(502).json({ error: "stripe_checkout_failed", stripe_error: e.code || e.type || null, stripe_message: e.message || null });
+    return res.status(502).json({ error: "stripe_checkout_failed", stripe_error: e.code || e.type || null });
   }
   return res.redirect(303, session.url);
 }
