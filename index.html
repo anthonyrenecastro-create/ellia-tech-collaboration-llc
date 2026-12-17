@@ -61,15 +61,15 @@
 </section>
 <section class="section" id="brmo"><p class="kicker">Immediate commercial priority</p>
 <h2>The BRMO Nexus product family</h2>
-<p class="wide">Intelligent, local-first compression — from a foundational digital workbench to a flagship edition integrating neural prediction and advanced memory technology. Availability is labeled honestly: join early access or a waitlist today; purchase opens only when an edition is ready for delivery.</p>
+<p class="wide">Intelligent compression — from a foundational digital workbench whose engine runs server-side (internet connection and license key required) to a flagship edition integrating neural prediction and advanced memory technology. Availability is labeled honestly: the foundational edition is purchasable today as an early-access download in four platform builds; Portable and Apex remain register-interest and waitlist.</p>
 <div class="grid tiers">
 <article class="card tier">
 <p class="card-tag tier-status">Early access</p>
 <h3 class="tier-name">BRMO Nexus</h3>
-<p class="tier-tag">Intelligent compression. Complete control.</p>
+<p class="tier-tag">Intelligent compression, powered server-side.</p>
 <p class="price">$99 <span>USD</span></p>
-<p class="tier-desc">Our foundational digital compression workbench, designed for individuals, developers and professionals seeking greater control over their data.</p>
-<ul class="feats"><li>Graphical user interface</li><li>Adaptive codec selection</li><li>Reversible dictionary transformation</li><li>SHA-256 integrity verification</li><li>Comparative compression benchmarking</li><li>Integrity testing</li><li>Local-first architecture</li></ul>
+<p class="tier-desc">Our foundational digital compression workbench — a thin-client application backed by the BRMO compression engine running on Axiom Zeta servers — designed for individuals, developers and professionals.</p>
+<ul class="feats"><li>Graphical user interface</li><li>Adaptive codec selection</li><li>Reversible dictionary transformation</li><li>SHA-256 integrity verification</li><li>Comparative compression benchmarking</li><li>Integrity testing</li><li>Server-side compression engine — internet connection required</li><li>License key included with purchase</li></ul>
 <p class="tier-delivery">Delivery: Digital software download</p>
 <div class="tier-cta"><a class="btn primary" href="brmo-nexus.html#waitlist">Join Early Access</a></div>
 </article>
@@ -94,8 +94,66 @@
 <div class="tier-cta"><a class="btn primary" href="brmo-nexus.html#waitlist">Join the Apex Waitlist</a></div>
 </article>
 </div>
+<div class="builds" id="builds">
+<h3 class="builds-title">BRMO Nexus v0.1.0 — choose your build</h3>
+<p class="wide">The foundational BRMO Nexus edition is available now as an early-access direct download in four platform builds, $99 each. Payment is processed by Stripe; after checkout you receive immediate access to download the build you purchased, together with a license key. The app is a thin client: compression processing runs on Axiom Zeta servers, so an internet connection and your license key are required to use it. Each purchase covers the single build selected.</p>
+<div class="grid builds-grid"><article class="card build">
+<p class="card-tag">BRMO Nexus v0.1.0 · Early access</p>
+<h3>Windows x64 — Installer</h3>
+<p class="price">$99 <span>USD</span></p>
+<p>Per-user NSIS installer for 64-bit Windows.</p>
+<p class="build-file">BRMO-Nexus-0.1.0-Windows-x64-Setup.exe<br>121,488,362 bytes</p>
+<p class="build-sha">SHA-256<br><code>dbc0aa0604511f1ade473860a8be98cda170a95807f49778d83c554c9a231ead</code></p>
+<form method="post" action="/api/checkout" class="buy-form">
+<input type="hidden" name="build" value="windows-setup">
+<button class="btn primary" type="submit">Buy — $99</button>
+</form>
+</article><article class="card build">
+<p class="card-tag">BRMO Nexus v0.1.0 · Early access</p>
+<h3>Windows x64 — Portable</h3>
+<p class="price">$99 <span>USD</span></p>
+<p>No-install portable executable for 64-bit Windows.</p>
+<p class="build-file">BRMO-Nexus-0.1.0-Windows-x64-Portable.exe<br>110,511,555 bytes</p>
+<p class="build-sha">SHA-256<br><code>377c830ef515d44f67f4280f47b62d61a2c6219191e38e09e9e69f431ee7e063</code></p>
+<form method="post" action="/api/checkout" class="buy-form">
+<input type="hidden" name="build" value="windows-portable">
+<button class="btn primary" type="submit">Buy — $99</button>
+</form>
+</article><article class="card build">
+<p class="card-tag">BRMO Nexus v0.1.0 · Early access</p>
+<h3>macOS — Apple Silicon</h3>
+<p class="price">$99 <span>USD</span></p>
+<p>Disk image for Apple Silicon Macs (M-series).</p>
+<p class="build-file">BRMO-Nexus-0.1.0-macOS-arm64.dmg<br>120,890,058 bytes</p>
+<p class="build-sha">SHA-256<br><code>b1ca838edfb777fb2649813211cbe18f90e7204df2d081be4f9c7d531b43a231</code></p>
+<form method="post" action="/api/checkout" class="buy-form">
+<input type="hidden" name="build" value="macos-arm64">
+<button class="btn primary" type="submit">Buy — $99</button>
+</form>
+</article><article class="card build">
+<p class="card-tag">BRMO Nexus v0.1.0 · Early access</p>
+<h3>macOS — Intel</h3>
+<p class="price">$99 <span>USD</span></p>
+<p>Disk image for Intel-based Macs.</p>
+<p class="build-file">BRMO-Nexus-0.1.0-macOS-x64.dmg<br>125,016,608 bytes</p>
+<p class="build-sha">SHA-256<br><code>d45b290976dc5837818d2702ed62fb24fca7cb29ae2a809cffdd4804bae05261</code></p>
+<form method="post" action="/api/checkout" class="buy-form">
+<input type="hidden" name="build" value="macos-x64">
+<button class="btn primary" type="submit">Buy — $99</button>
+</form>
+</article></div>
+<div class="note disclosure"><p><strong>Early Access Software Notice</strong></p>
+<p>BRMO Nexus v0.1.0 is an early-access software release distributed directly by Axiom Zeta Innovations LLC.</p>
+<p>The current Windows editions are not digitally signed, and the macOS editions have not been notarized by Apple. Your operating system may display security warnings or restrict execution.</p>
+<p>SHA-256 fingerprints are provided for download integrity verification. These fingerprints do not constitute security certification.</p>
+<p>Code signing and notarization are planned for future releases.</p></div>
+<div class="note disclosure"><p><strong>Server-Side Processing Notice</strong></p>
+<p>BRMO Nexus v0.1.0 is a thin-client application. The compression engine runs on Axiom Zeta Innovations servers, not on your device, so an internet connection is required and the app does not operate offline.</p>
+<p>When you compress or decompress a file, that file is uploaded over an encrypted connection to our servers for processing, and the processed result is returned to the app. The uploaded file and the result are held only transiently for the request and are deleted after processing completes.</p>
+<p>A license key is delivered after purchase and is required to use the app. Keep your license key private; it is tied to your purchase.</p></div>
+</div>
 <div class="table-wrap"><table class="compare">
-<caption>BRMO Nexus editions compared. Apex features marked “planned” are in development and are not available today; purchase opens only when an edition is ready for delivery.</caption>
+<caption>BRMO Nexus editions compared. Apex features marked “planned” are in development and are not available today. BRMO Nexus v0.1.0 builds are available for purchase above; Portable and Apex are not yet sold. The $99 foundational edition processes files server-side and requires an internet connection and a license key.</caption>
 <colgroup><col class="col-cap"><col class="col-tier"><col class="col-tier"><col class="col-tier"></colgroup>
 <thead><tr><th scope="col">Capability</th><th scope="col">BRMO Nexus<br>$99</th><th scope="col">BRMO Nexus Portable<br>$179.99</th><th scope="col">BRMO Nexus Apex<br>$300</th></tr></thead>
 <tbody>
@@ -103,7 +161,7 @@
 <tr><th scope="row">Delivery</th><td>Digital download</td><td>Physical USB device</td><td>Digital download</td></tr>
 <tr><th scope="row">Compression workbench (GUI, adaptive codecs, benchmarking)</th><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 <tr><th scope="row">SHA-256 integrity verification</th><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
-<tr><th scope="row">Local-first / offline operation</th><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
+<tr><th scope="row">Local-first / offline operation</th><td><span class="dash" aria-label="not included">—</span> Server-side (online)</td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 <tr><th scope="row">Portable, installation-free execution</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="dash" aria-label="not included">—</span></td></tr>
 <tr><th scope="row">Advanced native BRMO engine</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 <tr><th scope="row">BRMO-EVIE hybrid + neural prediction</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
@@ -111,7 +169,7 @@
 <tr><th scope="row">Large-file streaming &amp; analytics</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 <tr><th scope="row">Commercial software licensing</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 </tbody></table></div>
-<p><a class="text-link" href="brmo-nexus.html">Full product details and waitlists →</a></p>
+<p><a class="text-link" href="brmo-nexus.html">Full product details →</a></p>
 </section>
 <section class="section alt" id="research-evidence"><p class="kicker">Research &amp; benchmark evidence</p>
 <h2>Built on Measurable Research</h2>

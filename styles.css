@@ -247,3 +247,18 @@ table.compare .mark{color:var(--cyan);font-size:.8rem}
 table.compare .dash{color:var(--faint)}
 .card strong{color:var(--cyan-bright)}
 @media (max-width:900px){.tier-name,.tier-tag{min-height:0}}
+
+/* ---------- BRMO Nexus builds (uniform purchase cards) ---------- */
+.builds{margin-top:2.6rem}
+.builds-title{margin-bottom:.6rem}
+.builds-grid{grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch}
+@media (max-width:1100px){.builds-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.builds-grid{grid-template-columns:minmax(0,34rem);justify-content:center}}
+.build{display:flex;flex-direction:column}
+.build-file{font-size:.86rem;color:var(--muted);word-break:break-all}
+.build-sha{font-size:.78rem;color:var(--muted);margin-top:.6rem}
+.build-sha code{word-break:break-all;color:#d3cbe2}
+.buy-form{margin-top:auto;padding-top:1.1rem}
+.buy-form .btn{width:100%;text-align:center;cursor:pointer;font:inherit}
+.disclosure{margin-top:1.6rem}
+.disclosure p{margin:.45rem 0}

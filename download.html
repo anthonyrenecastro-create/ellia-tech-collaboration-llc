@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your BRMO Nexus Download — Axiom Zeta Innovations</title>
+<meta name="description" content="Download and license key access for purchased BRMO Nexus v0.1.0 builds, verified against your Stripe checkout session.">
+<link rel="canonical" href="https://www.axiomzetainnovations.com/download.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Axiom Zeta Innovations">
+<meta property="og:title" content="Your BRMO Nexus Download — Axiom Zeta Innovations">
+<meta property="og:description" content="Download and license key access for purchased BRMO Nexus v0.1.0 builds, verified against your Stripe checkout session.">
+<meta property="og:url" content="https://www.axiomzetainnovations.com/download.html">
+<meta property="og:image" content="https://www.axiomzetainnovations.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Axiom Zeta Innovations — Intelligence. Efficiency. Sovereignty. BRMO Nexus now live.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your BRMO Nexus Download — Axiom Zeta Innovations">
+<meta name="twitter:description" content="Download and license key access for purchased BRMO Nexus v0.1.0 builds, verified against your Stripe checkout session.">
+<meta name="twitter:image" content="https://www.axiomzetainnovations.com/og-image.jpg">
+<meta name="theme-color" content="#06070f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23c9a227'%3E%E2%97%88%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Axiom Zeta Innovations LLC","url":"https://www.axiomzetainnovations.com/","email":"anthony.castro@axiomzetainnovations.com","telephone":"+1-361-516-7418","slogan":"Advanced technology. Independent innovation. Human sovereignty.","description":"Texas-based technology company specializing in information compression, computational efficiency, sovereign artificial intelligence, advanced memory architectures and exploratory propulsion research.","address":{"@type":"PostalAddress","addressRegion":"TX","addressCountry":"US"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="Axiom Zeta Innovations — home">
+    <span class="brand-mark" aria-hidden="true">◈</span>
+    <span class="brand-text">Axiom Zeta<small>Innovations</small></span>
+  </a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">☰</button>
+  <nav id="site-nav" class="site-nav" aria-label="Primary">
+<a href="index.html">Home</a>
+<a href="brmo-nexus.html" aria-current="page">BRMO Nexus</a>
+<a href="evie.html">EVIE</a>
+<a href="technology.html">Technology</a>
+<a href="propulsion.html">Propulsion</a>
+<a href="enterprise.html">Enterprise</a>
+<a href="research.html">Research</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+<a class="nav-cta" href="brmo-nexus.html">Explore BRMO Nexus</a>
+  </nav>
+</header>
+<main id="main">
+<section class="section"><p class="kicker">BRMO Nexus v0.1.0</p>
+<h1 class="page-title">Your download</h1>
+<p class="wide" id="dl-status">Verifying your purchase with Stripe…</p>
+<p class="cta-row" id="dl-action" hidden><a class="btn primary" id="dl-link" href="#">Download your build</a></p>
+<p class="wide" id="dl-meta" hidden></p>
+<p class="wide" id="dl-license" hidden></p>
+<p class="note">Bookmark this page: it re-verifies your purchase and issues a fresh download link (each link is valid for 2 hours). Your purchase includes both the download above and a license key: paste the key into BRMO Nexus when prompted — it is required to use the app, and an internet connection is required because compression processing is server-side, running on Axiom Zeta servers. Keep your license key private, and keep your Stripe receipt email as proof of purchase. Questions: <a href="mailto:anthony.castro@axiomzetainnovations.com">anthony.castro@axiomzetainnovations.com</a>.</p>
+</section>
+<script>
+(function(){
+  var sid = new URLSearchParams(location.search).get("session_id") || "";
+  var status = document.getElementById("dl-status");
+  if (!sid) { status.textContent = "No checkout session found. If you just paid, use the link from your Stripe receipt or contact us."; return; }
+  fetch("/api/download?format=json&session_id=" + encodeURIComponent(sid))
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(x){
+      if (!x.ok) { status.textContent = "We could not verify a completed purchase for this session (" + (x.j.error||"unknown") + "). If you were charged, contact us with your Stripe receipt."; return; }
+      status.textContent = "Purchase verified. Your build is ready:";
+      var a = document.getElementById("dl-link"); a.href = x.j.url; a.textContent = "Download " + x.j.file;
+      document.getElementById("dl-action").hidden = false;
+      var m = document.getElementById("dl-meta"); m.hidden = false;
+      m.innerHTML = "File: <code></code><br>Size: " + x.j.size.toLocaleString() + " bytes<br>SHA-256: <code>" + x.j.sha256 + "</code>";
+      m.querySelector("code").textContent = x.j.file;
+      var lic = document.getElementById("dl-license"); lic.hidden = false;
+      var key = x.j.license_key || x.j.licenseKey || "";
+      lic.textContent = key ? ("Your license key: " + key + " — paste this key into BRMO Nexus when prompted. It is required to use the app; keep it private and save it with your Stripe receipt.")
+                            : "Your license key is delivered with this purchase and is required to use the app. If your key is not shown here, contact us with your Stripe receipt and we will issue it.";
+    })
+    .catch(function(){ status.textContent = "Verification request failed. Reload this page, or contact us with your Stripe receipt."; });
+})();
+</script></main>
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <p class="footer-brand">◈ Axiom Zeta Innovations LLC</p>
+      <p>Advanced technology. Independent innovation. Human sovereignty.</p>
+      <p class="muted">A Texas-based technology company specializing in information compression, computational efficiency, sovereign artificial intelligence, advanced memory architectures and exploratory propulsion research.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="footer-head">Explore</p>
+      <a href="index.html">Home</a><a href="brmo-nexus.html">BRMO Nexus</a><a href="evie.html">EVIE</a><a href="technology.html">Technology</a><a href="propulsion.html">Propulsion</a><a href="enterprise.html">Enterprise</a><a href="research.html">Research</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div>
+      <p class="footer-head">Contact &amp; policies</p>
+      <a href="mailto:anthony.castro@axiomzetainnovations.com">anthony.castro@axiomzetainnovations.com</a>
+      <a href="tel:+13615167418">+1 (361) 516-7418</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="refund.html">Refund Policy</a>
+      <p class="muted">Product availability and research maturity are labeled as they are. Proprietary architectures and implementation details are not disclosed on this site.</p>
+    </div>
+  </div>
+  <p class="footer-base">© 2026 Axiom Zeta Innovations LLC, Texas. Advanced technology. Independent innovation. Human sovereignty.</p>
+</footer>
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -104,12 +104,13 @@ def waitlist(subject, label, note):
 </form>"""
 
 TIERS = [
- dict(name="BRMO Nexus", price="$99", unit="USD", tag="Intelligent compression. Complete control.",
+ dict(name="BRMO Nexus", price="$99", unit="USD", tag="Intelligent compression, powered server-side.",
    status="Early access", delivery="Digital software download",
-   desc="Our foundational digital compression workbench, designed for individuals, developers and professionals seeking greater control over their data.",
+   desc="Our foundational digital compression workbench — a thin-client application backed by the BRMO compression engine running on Axiom Zeta servers — designed for individuals, developers and professionals.",
    feats=["Graphical user interface","Adaptive codec selection","Reversible dictionary transformation",
           "SHA-256 integrity verification","Comparative compression benchmarking","Integrity testing",
-          "Local-first architecture"],
+          "Server-side compression engine — internet connection required",
+          "License key included with purchase"],
    cta="Join Early Access", subject="BRMO Nexus — Early Access"),
  dict(name="BRMO Nexus Portable", price="$179.99", unit="USD", tag="Your compression technology. Wherever you go.",
    status="Available — register interest", delivery="Physical product (USB)",
@@ -152,8 +153,57 @@ def tier_cards(with_forms=False):
     out.append("</div>")
     return "\n".join(out)
 
+BUILDS = [
+ dict(id="windows-setup", name="Windows x64 — Installer", file="BRMO-Nexus-0.1.0-Windows-x64-Setup.exe",
+   size="121,488,362 bytes", sha="dbc0aa0604511f1ade473860a8be98cda170a95807f49778d83c554c9a231ead",
+   desc="Per-user NSIS installer for 64-bit Windows."),
+ dict(id="windows-portable", name="Windows x64 — Portable", file="BRMO-Nexus-0.1.0-Windows-x64-Portable.exe",
+   size="110,511,555 bytes", sha="377c830ef515d44f67f4280f47b62d61a2c6219191e38e09e9e69f431ee7e063",
+   desc="No-install portable executable for 64-bit Windows."),
+ dict(id="macos-arm64", name="macOS — Apple Silicon", file="BRMO-Nexus-0.1.0-macOS-arm64.dmg",
+   size="120,890,058 bytes", sha="b1ca838edfb777fb2649813211cbe18f90e7204df2d081be4f9c7d531b43a231",
+   desc="Disk image for Apple Silicon Macs (M-series)."),
+ dict(id="macos-x64", name="macOS — Intel", file="BRMO-Nexus-0.1.0-macOS-x64.dmg",
+   size="125,016,608 bytes", sha="d45b290976dc5837818d2702ed62fb24fca7cb29ae2a809cffdd4804bae05261",
+   desc="Disk image for Intel-based Macs."),
+]
+
+DISCLOSURE = """<div class="note disclosure"><p><strong>Early Access Software Notice</strong></p>
+<p>BRMO Nexus v0.1.0 is an early-access software release distributed directly by Axiom Zeta Innovations LLC.</p>
+<p>The current Windows editions are not digitally signed, and the macOS editions have not been notarized by Apple. Your operating system may display security warnings or restrict execution.</p>
+<p>SHA-256 fingerprints are provided for download integrity verification. These fingerprints do not constitute security certification.</p>
+<p>Code signing and notarization are planned for future releases.</p></div>"""
+
+SERVER_DISCLOSURE = """<div class="note disclosure"><p><strong>Server-Side Processing Notice</strong></p>
+<p>BRMO Nexus v0.1.0 is a thin-client application. The compression engine runs on Axiom Zeta Innovations servers, not on your device, so an internet connection is required and the app does not operate offline.</p>
+<p>When you compress or decompress a file, that file is uploaded over an encrypted connection to our servers for processing, and the processed result is returned to the app. The uploaded file and the result are held only transiently for the request and are deleted after processing completes.</p>
+<p>A license key is delivered after purchase and is required to use the app. Keep your license key private; it is tied to your purchase.</p></div>"""
+
+def builds_section():
+    cards = []
+    for b in BUILDS:
+        cards.append(f"""<article class="card build">
+<p class="card-tag">BRMO Nexus v0.1.0 · Early access</p>
+<h3>{b['name']}</h3>
+<p class="price">$99 <span>USD</span></p>
+<p>{b['desc']}</p>
+<p class="build-file">{b['file']}<br>{b['size']}</p>
+<p class="build-sha">SHA-256<br><code>{b['sha']}</code></p>
+<form method="post" action="/api/checkout" class="buy-form">
+<input type="hidden" name="build" value="{b['id']}">
+<button class="btn primary" type="submit">Buy — $99</button>
+</form>
+</article>""")
+    return f"""<div class="builds" id="builds">
+<h3 class="builds-title">BRMO Nexus v0.1.0 — choose your build</h3>
+<p class="wide">The foundational BRMO Nexus edition is available now as an early-access direct download in four platform builds, $99 each. Payment is processed by Stripe; after checkout you receive immediate access to download the build you purchased, together with a license key. The app is a thin client: compression processing runs on Axiom Zeta servers, so an internet connection and your license key are required to use it. Each purchase covers the single build selected.</p>
+<div class="grid builds-grid">{''.join(cards)}</div>
+{DISCLOSURE}
+{SERVER_DISCLOSURE}
+</div>"""
+
 COMPARE = """<div class="table-wrap"><table class="compare">
-<caption>BRMO Nexus editions compared. Apex features marked “planned” are in development and are not available today; purchase opens only when an edition is ready for delivery.</caption>
+<caption>BRMO Nexus editions compared. Apex features marked “planned” are in development and are not available today. BRMO Nexus v0.1.0 builds are available for purchase above; Portable and Apex are not yet sold. The $99 foundational edition processes files server-side and requires an internet connection and a license key.</caption>
 <colgroup><col class="col-cap"><col class="col-tier"><col class="col-tier"><col class="col-tier"></colgroup>
 <thead><tr><th scope="col">Capability</th><th scope="col">BRMO Nexus<br>$99</th><th scope="col">BRMO Nexus Portable<br>$179.99</th><th scope="col">BRMO Nexus Apex<br>$300</th></tr></thead>
 <tbody>
@@ -161,7 +211,7 @@ COMPARE = """<div class="table-wrap"><table class="compare">
 <tr><th scope="row">Delivery</th><td>Digital download</td><td>Physical USB device</td><td>Digital download</td></tr>
 <tr><th scope="row">Compression workbench (GUI, adaptive codecs, benchmarking)</th><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 <tr><th scope="row">SHA-256 integrity verification</th><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
-<tr><th scope="row">Local-first / offline operation</th><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
+<tr><th scope="row">Local-first / offline operation</th><td><span class="dash" aria-label="not included">—</span> Server-side (online)</td><td><span class="mark" aria-label="included">●</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 <tr><th scope="row">Portable, installation-free execution</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span></td><td><span class="dash" aria-label="not included">—</span></td></tr>
 <tr><th scope="row">Advanced native BRMO engine</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
 <tr><th scope="row">BRMO-EVIE hybrid + neural prediction</th><td><span class="dash" aria-label="not included">—</span></td><td><span class="dash" aria-label="not included">—</span></td><td><span class="mark" aria-label="included">●</span> <span class="planned">planned</span></td></tr>
@@ -199,10 +249,11 @@ index_body = f"""<section class="hero">
 </section>
 <section class="section" id="brmo"><p class="kicker">Immediate commercial priority</p>
 <h2>The BRMO Nexus product family</h2>
-<p class="wide">Intelligent, local-first compression — from a foundational digital workbench to a flagship edition integrating neural prediction and advanced memory technology. Availability is labeled honestly: join early access or a waitlist today; purchase opens only when an edition is ready for delivery.</p>
+<p class="wide">Intelligent compression — from a foundational digital workbench whose engine runs server-side (internet connection and license key required) to a flagship edition integrating neural prediction and advanced memory technology. Availability is labeled honestly: the foundational edition is purchasable today as an early-access download in four platform builds; Portable and Apex remain register-interest and waitlist.</p>
 {tier_cards()}
+{builds_section()}
 {COMPARE}
-<p><a class="text-link" href="brmo-nexus.html">Full product details and waitlists →</a></p>
+<p><a class="text-link" href="brmo-nexus.html">Full product details →</a></p>
 </section>
 {BENCH}
 <section class="section" id="evie"><p class="kicker">Artificial intelligence division</p>
@@ -243,8 +294,9 @@ page("index.html","Intelligence. Efficiency. Sovereignty.",
 
 brmo_body = f"""<section class="section"><p class="kicker">Product family</p>
 <h1 class="page-title">BRMO Nexus</h1>
-<p class="wide">Intelligent compression with complete control: local-first architecture, adaptive codec selection, reversible dictionary transformation, and SHA-256 integrity verification on every archive. Three editions, honestly labeled — early access and waitlists are open now; purchase buttons connect only when an edition is ready for delivery.</p>
+<p class="wide">Intelligent compression, powered by a server-side engine: adaptive codec selection, reversible dictionary transformation, and SHA-256 integrity verification on every archive. The foundational edition is a thin-client application — processing runs on Axiom Zeta servers, so an internet connection and the license key delivered with your purchase are required, and it does not operate offline. Three editions, honestly labeled. The foundational BRMO Nexus edition is available now in four platform builds at $99 each; Portable is register-interest and Apex is a waitlist.</p>
 {tier_cards(with_forms=True)}
+{builds_section()}
 {COMPARE}
 </section>
 {BENCH}
@@ -252,11 +304,11 @@ brmo_body = f"""<section class="section"><p class="kicker">Product family</p>
 <h2>Be first when BRMO Nexus ships</h2>
 <p class="wide">Use the form on any edition above, or write to us directly. Joining a waitlist reserves nothing and charges nothing — it tells us which edition to build for you first.</p>
 <p class="cta-row"><a class="btn primary" href="mailto:{EMAIL}?subject=BRMO%20Nexus%20—%20Early%20Access">Email {EMAIL}</a><a class="btn" href="enterprise.html">Enterprise &amp; licensing</a></p>
-<p class="note">Delivery, licensing, download management and support infrastructure are in preparation for launch. See our <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms of Service</a> and <a href="refund.html">Refund Policy</a> for pre-launch terms.</p>
+<p class="note">Purchases of the four v0.1.0 builds are processed by Stripe with immediate download and license key delivery after checkout; processing is server-side and requires an internet connection. See our <a href="privacy.html">Privacy Policy</a>, <a href="terms.html">Terms of Service</a> and <a href="refund.html">Refund Policy</a> for pre-launch terms.</p>
 </section>
 """
 page("brmo-nexus.html","BRMO Nexus — Intelligent Compression",
- "BRMO Nexus product family: $99 digital workbench, $179.99 Portable USB edition, $300 Apex flagship in development. Early access and waitlists open.",
+ "BRMO Nexus product family: v0.1.0 early-access builds $99 each for Windows and macOS, $179.99 Portable USB edition, $300 Apex flagship in development.",
  brmo_body)
 
 evie_body = f"""<section class="section"><p class="kicker">Artificial intelligence division</p>
@@ -378,7 +430,7 @@ about_body = f"""<section class="section"><p class="kicker">About</p>
 <p class="wide">After an intensive period of independent research and development, the company is transitioning toward commercial technology deployment. <strong>BRMO Nexus</strong> is the immediate commercial focus. <strong>EVIE</strong> is the emerging artificial intelligence product family. Advanced propulsion and scientific research represent the longer-term technological vision.</p>
 <p class="wide">{BRAND} Axiom Zeta Innovations is building technologies that aim to make advanced computing more efficient, accessible and independent. Our commercial products support continued scientific research, responsible innovation and the development of next-generation computational systems.</p>
 <div class="grid">
-<article class="card"><p class="card-tag">Commercial priority</p><h3>BRMO Nexus</h3><p>Intelligent, local-first compression for individuals, developers, professionals and enterprise.</p><p><a class="text-link" href="brmo-nexus.html">Explore BRMO Nexus →</a></p></article>
+<article class="card"><p class="card-tag">Commercial priority</p><h3>BRMO Nexus</h3><p>Intelligent compression with server-side processing for individuals, developers, professionals and enterprise.</p><p><a class="text-link" href="brmo-nexus.html">Explore BRMO Nexus →</a></p></article>
 <article class="card"><p class="card-tag">Coming soon</p><h3>EVIE</h3><p>Sovereign, local-first artificial intelligence architectures in active research and development.</p><p><a class="text-link" href="evie.html">Meet E.V.I.E. →</a></p></article>
 <article class="card"><p class="card-tag">Long-term vision</p><h3>Research &amp; propulsion</h3><p>Foundational science and exploratory advanced engineering, labeled by maturity.</p><p><a class="text-link" href="research.html">Research →</a> · <a class="text-link" href="propulsion.html">Propulsion →</a></p></article>
 </div>
@@ -422,22 +474,30 @@ def policy(fname, title, paras):
     page(fname, title, f"{title} — Axiom Zeta Innovations LLC.", body)
 
 policy("privacy.html","Privacy Policy",[
- "Axiom Zeta Innovations LLC (Texas, United States) operates this website. This policy describes what information the site collects in its current pre-launch form and how it is used.",
+ "Axiom Zeta Innovations LLC (Texas, United States) operates this website. This policy describes what information the site collects in its current form and how it is used.",
  "<strong>Waitlist and inquiry forms.</strong> Forms on this site compose an email in your own email client addressed to us; the site itself does not store form submissions. If you send that email, we receive the name, email address and message you chose to include, and we use them only to respond and to notify you about the product or topic you asked about.",
  "<strong>No sale of personal information.</strong> We do not sell personal information. We do not use advertising trackers on this site.",
- "<strong>Product telemetry.</strong> BRMO Nexus is designed as local-first software. Any future telemetry, account, licensing or download systems will be described in an updated version of this policy before they are enabled, with opt-in where required.",
- f"<strong>Contact.</strong> Questions about this policy: <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. Last updated December 15, 2026. This policy will be revised before commercial launch and payment processing begin."])
+ "<strong>Purchases and downloads.</strong> Payments are processed by Stripe; we do not receive or store your card details. Stripe provides us your email address and purchase record, which we use to deliver your download and license key and to provide support. Download access is verified against your Stripe checkout session.",
+ "<strong>File processing (BRMO Nexus v0.1.0).</strong> The BRMO Nexus app is a thin client with server-side processing: the compression engine runs on Axiom Zeta Innovations servers. When you compress or decompress a file, the file you selected is uploaded over an encrypted connection to our servers, processed there, and the result is returned to the app. Uploaded files are used only to perform the operation you requested, including integrity verification. The uploaded file and the processed result are held only transiently for the request and are deleted after processing completes; they are not kept as an archive or backup. We do not sell or share uploaded files.",
+ "<strong>License validation and connection data.</strong> A license key is delivered after purchase and is required to use the app. When the app validates your license key or submits a file for processing, our servers necessarily receive connection data such as your IP address, the license key presented, and the time and size of the request. We use this data to operate and secure the service, enforce license and usage limits, and diagnose failures.",
+ "<strong>Subprocessors.</strong> Two categories of service provider process data on our behalf: our hosting provider, which runs the servers that perform file processing and license validation, and Stripe, which processes payments. They receive only the data needed for those functions.",
+ "<strong>Product telemetry.</strong> Beyond the license validation and file-processing requests described above, any future telemetry or account systems will be described in an updated version of this policy before they are enabled, with opt-in where required.",
+ f"<strong>Contact.</strong> Questions about this policy: <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. Last updated December 15, 2026. This policy covers the current direct-sales operation."])
 
 policy("terms.html","Terms of Service",[
  "These terms govern use of this website, operated by Axiom Zeta Innovations LLC (Texas, United States).",
- "<strong>Pre-launch status.</strong> BRMO Nexus editions and the EVIE product family are in early access or in development as labeled on this site. Joining a waitlist or registering interest does not create a purchase contract, reserve a product, or guarantee availability, features, pricing or delivery dates.",
+ "<strong>Early-access sales.</strong> BRMO Nexus v0.1.0 platform builds are sold directly by Axiom Zeta Innovations LLC as early-access software, $99 USD per build, payment processed by Stripe, delivery by download and license key immediately after checkout. Each purchase licenses the single build selected for your own use. The Windows editions are not digitally signed and the macOS editions are not notarized by Apple; your operating system may display security warnings or restrict execution. SHA-256 fingerprints are provided for download integrity verification and do not constitute security certification. Code signing and notarization are planned for future releases.",
+ "<strong>License key and server-side service.</strong> BRMO Nexus v0.1.0 is a thin-client application: the compression engine runs on Axiom Zeta Innovations servers, not on your device. An internet connection and the license key delivered after purchase are required to use the app; it does not operate offline. Your license key is personal to your purchase — do not share, resell or publish it. We may suspend or revoke a license key used in violation of these terms, or where the underlying purchase is refunded or charged back; revocation ends access to the processing service.",
+ "<strong>Early-access service availability.</strong> The processing service is provided as an early-access service. It may be interrupted for maintenance, outages or changes, and features and usage limits may change as the product develops. No uptime or service-level guarantee (SLA) is offered at this stage.",
+ "<strong>Acceptable use and rate limits.</strong> Use the service only for files you have the right to process, and only for lawful purposes. Do not attempt to extract or reverse-engineer the server-side engine, circumvent license validation or usage limits, overload the service, or submit unlawful or malicious content. Reasonable rate, file-size and usage limits may apply and may be enforced by throttling or suspension.",
+ "<strong>Other editions.</strong> BRMO Nexus Portable, BRMO Nexus Apex and the EVIE product family are in development or register-interest status as labeled. Joining a waitlist or registering interest does not create a purchase contract, reserve a product, or guarantee availability, features, pricing or delivery dates.",
  "<strong>Research claims.</strong> Benchmark figures on this site describe specific research-engine configurations on specific corpora and are not guarantees of performance on other data or in shipping products.",
  "<strong>Intellectual property.</strong> Site content and the technologies described are the property of Axiom Zeta Innovations LLC except where a public license states otherwise. Commercial licensing terms will accompany products at launch.",
- f"<strong>Contact.</strong> <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. Last updated December 15, 2026. Full commercial terms will be published before sales begin."])
+ f"<strong>Contact.</strong> <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. Last updated December 15, 2026."])
 
 policy("refund.html","Refund Policy",[
- "No Axiom Zeta Innovations product is currently offered for purchase on this website, and no payment is collected through waitlist or interest forms — so there is presently nothing to refund.",
- "Before any product is sold, a complete refund policy covering digital downloads, physical products (including BRMO Nexus Portable), licensing and support will be published here and presented at checkout.",
+ "BRMO Nexus v0.1.0 builds are early-access digital downloads. If the build you purchased cannot be downloaded, does not run on the platform it is sold for, or cannot access the server-side processing service with a valid license key, and we cannot resolve it, contact us within 30 days of purchase for a refund to your original payment method.",
+ "Because downloads are delivered immediately, refunds are not offered for change of mind after a successful download, except where required by law. The unsigned/unnotarized status, the server-side processing model, and the internet-connection and license-key requirements disclosed before purchase are not by themselves defects. If a refund is issued, the license key for that purchase may be revoked and access to the processing service will end. Physical products (including BRMO Nexus Portable) are not yet sold; their refund terms will be published before they are offered.",
  f"Questions: <a href=\"mailto:{EMAIL}\">{EMAIL}</a>. Last updated December 15, 2026."])
 
 page("404.html","Page Not Found","The requested page could not be found.",
@@ -445,6 +505,41 @@ page("404.html","Page Not Found","The requested page could not be found.",
 <p class="wide">The page you requested does not exist. Start from the homepage or explore BRMO Nexus.</p>
 <p class="cta-row"><a class="btn primary" href="index.html">Home</a><a class="btn" href="brmo-nexus.html">Explore BRMO Nexus</a></p></section>""",
  current="index.html")
+
+download_body = """<section class="section"><p class="kicker">BRMO Nexus v0.1.0</p>
+<h1 class="page-title">Your download</h1>
+<p class="wide" id="dl-status">Verifying your purchase with Stripe…</p>
+<p class="cta-row" id="dl-action" hidden><a class="btn primary" id="dl-link" href="#">Download your build</a></p>
+<p class="wide" id="dl-meta" hidden></p>
+<p class="wide" id="dl-license" hidden></p>
+<p class="note">Bookmark this page: it re-verifies your purchase and issues a fresh download link (each link is valid for 2 hours). Your purchase includes both the download above and a license key: paste the key into BRMO Nexus when prompted — it is required to use the app, and an internet connection is required because compression processing is server-side, running on Axiom Zeta servers. Keep your license key private, and keep your Stripe receipt email as proof of purchase. Questions: <a href="mailto:EMAIL_PLACEHOLDER">EMAIL_PLACEHOLDER</a>.</p>
+</section>
+<script>
+(function(){
+  var sid = new URLSearchParams(location.search).get("session_id") || "";
+  var status = document.getElementById("dl-status");
+  if (!sid) { status.textContent = "No checkout session found. If you just paid, use the link from your Stripe receipt or contact us."; return; }
+  fetch("/api/download?format=json&session_id=" + encodeURIComponent(sid))
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+    .then(function(x){
+      if (!x.ok) { status.textContent = "We could not verify a completed purchase for this session (" + (x.j.error||"unknown") + "). If you were charged, contact us with your Stripe receipt."; return; }
+      status.textContent = "Purchase verified. Your build is ready:";
+      var a = document.getElementById("dl-link"); a.href = x.j.url; a.textContent = "Download " + x.j.file;
+      document.getElementById("dl-action").hidden = false;
+      var m = document.getElementById("dl-meta"); m.hidden = false;
+      m.innerHTML = "File: <code></code><br>Size: " + x.j.size.toLocaleString() + " bytes<br>SHA-256: <code>" + x.j.sha256 + "</code>";
+      m.querySelector("code").textContent = x.j.file;
+      var lic = document.getElementById("dl-license"); lic.hidden = false;
+      var key = x.j.license_key || x.j.licenseKey || "";
+      lic.textContent = key ? ("Your license key: " + key + " — paste this key into BRMO Nexus when prompted. It is required to use the app; keep it private and save it with your Stripe receipt.")
+                            : "Your license key is delivered with this purchase and is required to use the app. If your key is not shown here, contact us with your Stripe receipt and we will issue it.";
+    })
+    .catch(function(){ status.textContent = "Verification request failed. Reload this page, or contact us with your Stripe receipt."; });
+})();
+</script>""".replace("EMAIL_PLACEHOLDER", EMAIL)
+page("download.html","Your BRMO Nexus Download",
+ "Download and license key access for purchased BRMO Nexus v0.1.0 builds, verified against your Stripe checkout session.",
+ download_body, current="brmo-nexus.html")
 
 urls = ["","brmo-nexus.html","evie.html","technology.html","propulsion.html",
         "enterprise.html","research.html","about.html","contact.html",
