@@ -11,7 +11,9 @@ import { issueSignedToken, presignUrl } from "@vercel/blob";
 // only insofar as Stripe reports the session; see report caveat.
 export default async function handler(req, res) {
   if (req.method !== "GET") return res.status(405).json({ error: "method_not_allowed" });
-  const key = process.env.STRIPE_SECRET_KEY;
+  // Trim paste artifacts (whitespace/quotes) that make Stripe reject an
+  // otherwise valid key as "Invalid API Key provided".
+  const key = (process.env.STRIPE_SECRET_KEY || "").trim().replace(/^["']|["']$/g, "");
   if (!key) return res.status(503).json({ error: "payments_not_configured" });
   const sessionId = String(req.query.session_id || "");
   if (!/^cs_[A-Za-z0-9_]+$/.test(sessionId)) return res.status(400).json({ error: "invalid_session" });

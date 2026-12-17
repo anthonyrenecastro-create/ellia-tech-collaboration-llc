@@ -7,7 +7,9 @@ export default async function handler(req, res) {
   const buildId = (req.body && req.body.build) || "";
   const build = BUILDS[buildId];
   if (!build) return res.status(400).json({ error: "unknown_build" });
-  const key = process.env.STRIPE_SECRET_KEY;
+  // Trim paste artifacts (whitespace/quotes) that make Stripe reject an
+  // otherwise valid key as "Invalid API Key provided".
+  const key = (process.env.STRIPE_SECRET_KEY || "").trim().replace(/^["']|["']$/g, "");
   if (!key) return res.status(503).json({ error: "payments_not_configured" });
 
   const origin = siteOrigin(req);
